@@ -4,7 +4,7 @@ import torch.nn as nn
 import torch
 from torch.nn import BCELoss
 from .heads import RegressionHead
-from .Spikenet import SpikeNet
+from .spikenet import SpikeNet
 
 class RMSELoss(nn.Module):
     def __init__(self):
@@ -67,7 +67,7 @@ class InstanceBaseClass(LightningModule):
       
 class SpikeNetInstance(InstanceBaseClass):
     def __init__(self,n_channels,lr=1e-4,weight_decay=1e-4):
-        model = SpikeNet(eeg_channels=n_channels)
+        model = SpikeNet(n_eeg_channels=n_channels)
         print('this model comes with A TON of random hardcoded stuff!')
         head = self._identity
         super().__init__(model,head,lr,weight_decay)
